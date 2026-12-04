@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>السائقة المثالية - The Ideal Driver</title>
+  <style>
+    :root {
+      --bg: #f3f8fc;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --accent-dark: #b45309;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 18px;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, var(--bg) 45%, #ecfeff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .school-badge {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+    }
+
+    .game-title-small {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #1e293b;
+    }
+
+    .btn-accent:hover {
+      background: #d97706;
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border: 1.5px solid #fca5a5;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero {
+      text-align: center;
+      border-top: 6px solid var(--primary);
+    }
+
+    .hero h1 {
+      margin: 8px 0 6px;
+      font-size: 2rem;
+      color: var(--primary-dark);
+    }
+
+    .hero .en-subtitle {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .credits-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 16px auto 22px;
+      max-width: 640px;
+      font-size: 0.96rem;
+    }
+
+    .credits-box p {
+      margin: 4px 0;
+    }
+
+    .form-group {
+      max-width: 520px;
+      margin: 0 auto 18px;
+      text-align: right;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 15px;
+      font-size: 1.05rem;
+      font-family: inherit;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    .car-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .car-choice {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .car-choice.selected {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.18);
+    }
+
+    .car-icon {
+      font-size: 1.8rem;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      background: var(--danger-bg);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      margin: 12px auto 0;
+      max-width: 520px;
+      display: none;
+    }
+
+    .status-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    .stat-pill span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .stat-pill strong {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .progress-wrap {
+      background: #e2e8f0;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #14b8a6);
+      transition: width 0.3s ease;
+    }
+
+    .scene-tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: var(--accent-dark);
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin: 6px 0 18px;
+    }
+
+    .choices-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: right;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    .choice-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      display: none;
+      font-weight: 600;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .feedback-box.bad {
+      display: block;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    .next-wrap {
+      margin-top: 18px;
+      display: none;
+      text-align: left;
+    }
+
+    .next-wrap.show {
+      display: block;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .certificate {
+      border: 6px double var(--accent);
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .certificate h2 {
+      color: var(--accent-dark);
+      font-size: 1.8rem;
+      margin: 6px 0 4px;
+    }
+
+    .cert-student {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 12px 0;
+      text-decoration: underline;
+      text-underline-offset: 8px;
+    }
+
+    .cert-signatures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 24px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .topbar, .no-print, footer {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+      .certificate {
+        margin-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <div class="school-badge">الابتدائية الثانية للطفولة المبكرة بالهفوف</div>
+        <div class="game-title-small">السائقة المثالية — The Ideal Driver</div>
+      </div>
+      <div class="topbar-actions no-print">
+        <button type="button" id="soundToggleBtn" class="btn-outline">الصوت: يعمل</button>
+        <button type="button" id="homeBtn" class="btn-outline">الرئيسية</button>
+      </div>
+    </header>
+
+    <section id="startScreen" class="card hero">
+      <div class="scene-tag">محاكاة قواعد السلامة المرورية</div>
+      <h1>السائقة المثالية</h1>
+      <div class="en-subtitle">The Ideal Driver</div>
+      <p>انطلقي في رحلة القيادة الآمنة، وطبّقي قواعد المرور خطوة بخطوة لتحصلي على لقب <strong>السائقة المثالية</strong> وشهادة التميز.</p>
+
+      <div class="credits-box">
+        <p><strong>المدرسة:</strong> الابتدائية الثانية للطفولة المبكرة بالهفوف</p>
+        <p><strong>إشراف النشاط الطلابي:</strong> أ/ أماني الجيبان &nbsp;|&nbsp; أ/ هدى الغريب</p>
+        <p><strong>إعداد المعلمة:</strong> أ/ لطيفه القحطاني</p>
+      </div>
+
+      <div class="form-group">
+        <label for="studentNameInput">اسم الطالبة السائقة:</label>
+        <input type="text" id="studentNameInput" placeholder="اكتبي اسمكِ الثلاثي هنا..." maxlength="50" autocomplete="off" />
+
+        <label style="margin-top: 14px;">اختاري لون سيارتكِ:</label>
+        <div class="car-options" id="carOptions">
+          <button type="button" class="car-choice selected" data-car="🚗" data-color="أزرق">
+            <span class="car-icon">🚗</span>
+            <span>سيارة زرقاء</span>
+          </button>
+          <button type="button" class="car-choice" data-car="🚙" data-color="فيروزي">
+            <span class="car-icon">🚙</span>
+            <span>سيارة فيروزية</span>
+          </button>
+          <button type="button" class="car-choice" data-car="🚕" data-color="ذهبي">
+            <span class="car-icon">🚕</span>
+            <span>سيارة ذهبية</span>
+          </button>
+          <button type="button" class="car-choice" data-car="🏎️" data-color="سريعة">
+            <span class="car-icon">🏎️</span>
+            <span>سيارة رياضية</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" id="startGameBtn" class="btn-primary">ابدئي القيادة الآن</button>
+      <div id="nameError" class="error-msg">يرجى كتابة اسم الطالبة أولاً لتبدأ رحلة القيادة.</div>
+    </section>
+
+    <section id="gameScreen" class="card hidden">
+      <div class="status-bar">
+        <div class="stat-pill">
+          <span>السائقة</span>
+          <strong id="activeDriverLabel">—</strong>
+        </div>
+        <div class="stat-pill">
+          <span>المرحلة</span>
+          <strong id="stageCounterLabel">1 / 6</strong>
+        </div>
+        <div class="stat-pill">
+          <span>النقاط</span>
+          <strong id="scoreLabel">0</strong>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <div id="stageBadge" class="scene-tag">المرحلة 1</div>
+      <h2 id="questionText" class="question-text"></h2>
+      <div id="choicesList" class="choices-list"></div>
+
+      <div id="feedbackBox" class="feedback-box"></div>
+
+      <div id="nextWrap" class="next-wrap">
+        <button type="button" id="nextStageBtn" class="btn-accent">المرحلة التالية</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="card hidden">
+      <div id="certificateBox" class="certificate">
+        <div class="scene-tag">الابتدائية الثانية للطفولة المبكرة بالهفوف</div>
+        <h2>شهادة السائق المثالي</h2>
+        <div class="en-subtitle">The Ideal Driver Certificate</div>
+        <p>تمنح إدارة النشاط الطلابي هذه الشهادة تقديراً لالتزام السائقة:</p>
+        <div id="certStudentName" class="cert-student">—</div>
+        <p id="certSummaryText"></p>
+
+        <div class="cert-signatures">
+          <div>
+            <strong>إشراف النشاط الطلابي</strong><br />
+            أ/ أماني الجيبان &nbsp;—&nbsp; أ/ هدى الغريب
+          </div>
+          <div>
+            <strong>إعداد المعلمة</strong><br />
+            أ/ لطيفه القحطاني
+          </div>
+        </div>
+      </div>
+
+      <div class="no-print" style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+        <button type="button" id="printCertBtn" class="btn-primary">طباعة الشهادة</button>
+        <button type="button" id="playAgainBtn" class="btn-accent">سائقة جديدة</button>
+      </div>
+
+      <div class="card" style="margin-top: 24px;">
+        <h3 style="margin: 0 0 6px; color: var(--primary-dark);">ترتيب أفضل السائقات</h3>
+        <p style="margin: 0; color: var(--muted); font-size: 0.92rem;">يتم ترتيب السائقات تلقائياً بحسب أعلى الدرجات.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>المركز</th>
+              <th>اسم السائقة</th>
+              <th>السيارة</th>
+              <th>الدرجة</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+        <div class="no-print" style="margin-top: 14px; text-align: left;">
+          <button type="button" id="resetBoardBtn" class="btn-danger-outline">تصفير لوحة الترتيب</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      الابتدائية الثانية للطفولة المبكرة بالهفوف — إشراف النشاط الطلابي: أ/ أماني الجيبان، أ/ هدى الغريب — إعداد المعلمة: أ/ لطيفه القحطاني
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STAGES = [
+        {
+          tag: "المرحلة 1 • الاستعداد داخل السيارة",
+          question: "قبل تحريك السيارة من موقف المدرسة، ما أول قاعدة سلامة تطبقينها؟",
+          options: [
+            { text: "ربط حزام الأمان لي ولجميع الركاب", correct: true, reason: "ممتاز! ربط حزام الأمان يحمي السائقة والركاب بإذن الله عند التوقف المفاجئ." },
+            { text: "تشغيل الموسيقى بصوت مرتفع جداً", correct: false, reason: "الانتباه والتركيز أهم قبل الانطلاق؛ يُربط حزام الأمان أولاً." },
+            { text: "إخراج اليد من النافذة للتحية", correct: false, reason: "إخراج اليد من النافذة خطر كبير؛ يجب الالتزام بربط حزام الأمان." }
+          ]
+        },
+        {
+          tag: "المرحلة 2 • الإشارة الضوئية",
+          question: "اقتربتِ من تقاطع والإشارة الضوئية حمراء، ماذا تفعلين؟",
+          options: [
+            { text: "أتوقف تماماً خلف خط الوقوف حتى تتحول إلى الخضراء", correct: true, reason: "أحسنتِ! الإشارة الحمراء تعني التوقف التام ومنع الحوادث عند التقاطعات." },
+            { text: "أسرع لأعبر قبل أن يلاحظني أحد", correct: false, reason: "تجاوز الإشارة الحمراء يعرّضكِ والآخرين لخطر شديد." },
+            { text: "أتوقف في منتصف التقاطع", correct: false, reason: "التوقف يكون خلف خط الوقوف المخصص قبل التقاطع." }
+          ]
+        },
+        {
+          tag: "المرحلة 3 • ممر المشاة",
+          question: "شاهدتِ أطفالاً يستعدون لعبور الطريق عند ممر المشاة المخطط، ما تصرفكِ؟",
+          options: [
+            { text: "أخفف السرعة وأتوقف بأمان لأسمح لهم بالعبور", correct: true, reason: "رائعة! ممر المشاة أولوية للمشاة ويجب التهدئة والتوقف عنده." },
+            { text: "أطلق بوق السيارة باستمرار دون تهدئة", correct: false, reason: "إطلاق البوق قد يربك العابرين؛ الصواب التهدئة والتوقف." },
+            { text: "أتجاوز السيارة التي توقفت أمام الممر", correct: false, reason: "تجاوز سيارة متوقفة عند ممر المشاة سلوك خطير جداً." }
+          ]
+        },
+        {
+          tag: "المرحلة 4 • حدود السرعة قرب المدارس",
+          question: "دخلتِ منطقة مدرسية ولافتة السرعة تشير إلى 30 كم/س، كيف تقودين؟",
+          options: [
+            { text: "ألتزم بالسرعة المحددة (30 كم/س) وأراقب الطريق جيداً", correct: true, reason: "سائقة قدوة! الالتزام بحدود السرعة قرب المدارس يحمي أطفالنا." },
+            { text: "أقود بسرعة عالية ما دام الطريق يبدو خالياً", correct: false, reason: "الطريق قد يمتلئ فجأة بالمشاة؛ الالتزام بالسرعة المحددة واجب." },
+            { text: "أتوقف فجأة في وسط المسار", correct: false, reason: "التوقف المفاجئ في وسط المسار قد يسبب تصادماً خلفياً." }
+          ]
+        },
+        {
+          tag: "المرحلة 5 • التركيز وعدم الانشغال",
+          question: "أثناء القيادة وصلتكِ رسالة على الجوال، ماذا تفعلين؟",
+          options: [
+            { text: "أتجاهل الجوال وأبقي يديّ على المقود وعينيّ على الطريق", correct: true, reason: "إجابة موفقة! الانشغال بالجوال أثناء القيادة يشتت الانتباه ويسبب الحوادث." },
+            { text: "أقرأ الرسالة وأرد عليها سريعاً أثناء السير", correct: false, reason: "كتابة أو قراءة الرسائل أثناء القيادة خطر كبير جداً." },
+            { text: "أمسك الجوال بيد واحدة وأقود بالأخرى", correct: false, reason: "القيادة الآمنة تتطلب كامل التركيز وكلتا اليدين في مكانهما." }
+          ]
+        },
+        {
+          tag: "المرحلة 6 • لوحة قف (STOP)",
+          question: "وصلتِ إلى لوحة «قف» (STOP) عند مخرج فرعي، ما القاعدة الصحيحة؟",
+          options: [
+            { text: "أتوقف توقفاً كاملاً وأنظر يميناً ويساراً ثم أتحرك بأمان", correct: true, reason: "ممتازة! لوحة «قف» تتطلب التوقف الكامل والتأكد من خلو الطريق." },
+            { text: "أكتفي بتخفيف السرعة قليلاً دون توقف", correct: false, reason: "لوحة «قف» تعني التوقف الكامل وليس التهدئة فقط." },
+            { text: "أعبر فوراً إذا لم أرَ سيارة أمامي مباشرة", correct: false, reason: "يجب التوقف الكامل والنظر في الاتجاهين قبل التحرك." }
+          ]
+        }
+      ];
+
+      const STORAGE_KEY = "ideal_driver_leaderboard_v1";
+      let memoryBoard = [];
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      let state = {
+        studentName: "",
+        carIcon: "🚗",
+        carColor: "أزرق",
+        stageIndex: 0,
+        score: 0,
+        answered: false
+      };
+
+      const startScreen = document.getElementById("startScreen");
+      const gameScreen = document.getElementById("gameScreen");
+      const resultScreen = document.getElementById("resultScreen");
+      const studentNameInput = document.getElementById("studentNameInput");
+      const startGameBtn = document.getElementById("startGameBtn");
+      const nameError = document.getElementById("nameError");
+      const carOptions = document.getElementById("carOptions");
+
+      const activeDriverLabel = document.getElementById("activeDriverLabel");
+      const stageCounterLabel = document.getElementById("stageCounterLabel");
+      const scoreLabel = document.getElementById("scoreLabel");
+      const progressBar = document.getElementById("progressBar");
+      const stageBadge = document.getElementById("stageBadge");
+      const questionText = document.getElementById("questionText");
+      const choicesList = document.getElementById("choicesList");
+      const feedbackBox = document.getElementById("feedbackBox");
+      const nextWrap = document.getElementById("nextWrap");
+      const nextStageBtn = document.getElementById("nextStageBtn");
+
+      const certStudentName = document.getElementById("certStudentName");
+      const certSummaryText = document.getElementById("certSummaryText");
+      const leaderboardBody = document.getElementById("leaderboardBody");
+      const printCertBtn = document.getElementById("printCertBtn");
+      const playAgainBtn = document.getElementById("playAgainBtn");
+      const resetBoardBtn = document.getElementById("resetBoardBtn");
+      const soundToggleBtn = document.getElementById("soundToggleBtn");
+      const homeBtn = document.getElementById("homeBtn");
+
+      function playTone(type) {
+        if (!soundEnabled) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          if (type === "ok") {
+            osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+            osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.09);
+          } else {
+            osc.frequency.setValueAtTime(240, audioCtx.currentTime);
+          }
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.22);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.23);
+        } catch (_) {}
+      }
+
+      function loadBoard() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              memoryBoard = parsed;
+              return parsed;
+            }
+          }
+        } catch (_) {}
+        return memoryBoard.slice();
+      }
+
+      function saveBoard(list) {
+        memoryBoard = list.slice();
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (_) {}
+      }
+
+      function showScreen(target) {
+        startScreen.classList.add("hidden");
+        gameScreen.classList.add("hidden");
+        resultScreen.classList.add("hidden");
+        target.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      carOptions.addEventListener("click", function (e) {
+        const btn = e.target.closest(".car-choice");
+        if (!btn) return;
+        carOptions.querySelectorAll(".car-choice").forEach(function (el) {
+          el.classList.remove("selected");
+        });
+        btn.classList.add("selected");
+        state.carIcon = btn.getAttribute("data-car") || "🚗";
+        state.carColor = btn.getAttribute("data-color") || "أزرق";
+      });
+
+      function launchGame() {
+        const cleanName = (studentNameInput.value || "").trim();
+        if (!cleanName) {
+          nameError.style.display = "block";
+          studentNameInput.focus();
+          return;
+        }
+        nameError.style.display = "none";
+        state.studentName = cleanName;
+        state.stageIndex = 0;
+        state.score = 0;
+        state.answered = false;
+        showScreen(gameScreen);
+        renderStage();
+      }
+
+      startGameBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        launchGame();
+      });
+
+      studentNameInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          launchGame();
+        }
+      });
+
+      function renderStage() {
+        const stage = STAGES[state.stageIndex];
+        state.answered = false;
+
+        activeDriverLabel.textContent = state.carIcon + " " + state.studentName;
+        stageCounterLabel.textContent = (state.stageIndex + 1) + " / " + STAGES.length;
+        scoreLabel.textContent = String(state.score);
+        progressBar.style.width = ((state.stageIndex / STAGES.length) * 100) + "%";
+
+        stageBadge.textContent = stage.tag;
+        questionText.textContent = stage.question;
+        feedbackBox.className = "feedback-box";
+        feedbackBox.textContent = "";
+        nextWrap.classList.remove("show");
+        nextStageBtn.textContent = state.stageIndex === STAGES.length - 1 ? "عرض الشهادة والترتيب" : "المرحلة التالية";
+
+        choicesList.innerHTML = "";
+        stage.options.forEach(function (opt) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.textContent = opt.text;
+          btn.addEventListener("click", function () {
+            handleChoice(btn, opt);
+          });
+          choicesList.appendChild(btn);
+        });
+      }
+
+      function handleChoice(clickedBtn, opt) {
+        if (state.answered) return;
+        state.answered = true;
+
+        const allBtns = choicesList.querySelectorAll(".choice-btn");
+        allBtns.forEach(function (b) {
+          b.disabled = true;
+        });
+
+        if (opt.correct) {
+          state.score += 10;
+          scoreLabel.textContent = String(state.score);
+          clickedBtn.classList.add("correct");
+          feedbackBox.className = "feedback-box ok";
+          feedbackBox.textContent = "أحسنتِ (+10 نقاط): " + opt.reason;
+          playTone("ok");
+        } else {
+          clickedBtn.classList.add("wrong");
+          feedbackBox.className = "feedback-box bad";
+          feedbackBox.textContent = "تنبيه مروري: " + opt.reason;
+          playTone("bad");
+        }
+
+        nextWrap.classList.add("show");
+      }
+
+      nextStageBtn.addEventListener("click", function () {
+        if (state.stageIndex < STAGES.length - 1) {
+          state.stageIndex += 1;
+          renderStage();
+        } else {
+          progressBar.style.width = "100%";
+          finishGame();
+        }
+      });
+
+      function finishGame() {
+        const maxScore = STAGES.length * 10;
+        const board = loadBoard();
+        board.push({
+          name: state.studentName,
+          car: state.carIcon + " (" + state.carColor + ")",
+          score: state.score,
+          maxScore: maxScore,
+          time: Date.now()
+        });
+
+        board.sort(function (a, b) {
+          if (b.score !== a.score) return b.score - a.score;
+          return a.time - b.time;
+        });
+
+        saveBoard(board);
+        renderLeaderboard(board);
+
+        certStudentName.textContent = state.studentName;
+        certSummaryText.textContent =
+          "أتمت جميع مراحل القيادة الآمنة وحصلت على درجة (" +
+          state.score +
+          " من " +
+          maxScore +
+          ") بسيارتها (" +
+          state.carColor +
+          ").";
+
+        showScreen(resultScreen);
+      }
+
+      function renderLeaderboard(board) {
+        leaderboardBody.innerHTML = "";
+        if (!board || board.length === 0) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = '<td colspan="4" style="text-align:center; color:#64748b;">لا توجد نتائج مسجلة بعد.</td>';
+          leaderboardBody.appendChild(tr);
+          return;
+        }
+
+        board.forEach(function (item, idx) {
+          const tr = document.createElement("tr");
+          const medal = idx === 0 ? "🥇 1" : idx === 1 ? "🥈 2" : idx === 2 ? "🥉 3" : String(idx + 1);
+          tr.innerHTML =
+            "<td><strong>" + medal + "</strong></td>" +
+            "<td>" + escapeHtml(item.name) + "</td>" +
+            "<td>" + escapeHtml(item.car) + "</td>" +
+            "<td><strong>" + item.score + "</strong> / " + item.maxScore + "</td>";
+          leaderboardBody.appendChild(tr);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      printCertBtn.addEventListener("click", function () {
+        window.print();
+      });
+
+      playAgainBtn.addEventListener("click", function () {
+        studentNameInput.value = "";
+        nameError.style.display = "none";
+        showScreen(startScreen);
+        studentNameInput.focus();
+      });
+
+      resetBoardBtn.addEventListener("click", function () {
+        saveBoard([]);
+        renderLeaderboard([]);
+      });
+
+      soundToggleBtn.addEventListener("click", function () {
+        soundEnabled = !soundEnabled;
+        soundToggleBtn.textContent = soundEnabled ? "الصوت: يعمل" : "الصوت: مكتوم";
+      });
+
+      homeBtn.addEventListener("click", function () {
+        nameError.style.display = "none";
+        showScreen(startScreen);
+      });
+
+      renderLeaderboard(loadBoard());
+    })();
+  </script>
+</body>
+</html>
